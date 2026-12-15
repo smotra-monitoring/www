@@ -13,8 +13,8 @@ Get Smotra Frontend up and running in 5 minutes.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/smotra-monitoring/frontend.git
-cd frontend
+git clone https://github.com/smotra-monitoring/app.git
+cd app
 ```
 
 ### 2. Install Dependencies
@@ -246,7 +246,7 @@ node --version  # Should be v18.0.0 or higher
 ## Getting Help
 
 - **Documentation**: Check [docs/](./docs/) directory
-- **Issues**: Search or create issues on [GitHub](https://github.com/smotra-monitoring/frontend/issues)
+- **Issues**: Search or create issues on [GitHub](https://github.com/smotra-monitoring/app/issues)
 - **Community**: Join our discussions
 - **Email**: Contact maintainers at support@smotra.dev
 
@@ -254,7 +254,7 @@ node --version  # Should be v18.0.0 or higher
 
 ### Project Structure
 ```
-frontend/
+app/
 ├── src/           # TypeScript source code
 ├── public/        # Static files (HTML, CSS, compiled JS)
 ├── tests/         # Test suites

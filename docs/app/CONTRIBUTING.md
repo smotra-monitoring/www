@@ -29,8 +29,8 @@ This project follows a code of conduct that promotes respect, collaboration, and
 
 1. **Fork and clone the repository**
    ```bash
-   git clone https://github.com/your-username/smotra-frontend.git
-   cd smotra-frontend
+   git clone https://github.com/your-username/app.git
+   cd app
    ```
 
 2. **Install dependencies**

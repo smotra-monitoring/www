@@ -277,7 +277,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for full guidelines.
 If you can't find what you're looking for:
 
 1. Search existing documentation
-2. Check [GitHub Issues](https://github.com/smotra-monitoring/frontend/issues)
+2. Check [GitHub Issues](https://github.com/smotra-monitoring/app/issues)
 3. Ask in GitHub Discussions
 4. Contact maintainers
 
