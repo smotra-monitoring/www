@@ -5,7 +5,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  deployments: write
   packages: write
   id-token: write
 concurrency:
@@ -19,20 +18,14 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: release
+      # url: https://smotra.example.com   # optional; shown on the deployment
     env:
       BUILD_REPO: ${{ github.event.repository.name }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-
-      - name: start deployment
-        uses: bobheadxi/deployments@v1
-        id: deployment
-        with:
-          step: start
-          token: ${{ secrets.GITHUB_TOKEN }}
-          env: release
-          desc: "run_id: ${{ github.run_id }}, ref: ${{ github.ref }}"
 
       - name: set deployment variables
         id: vars
@@ -76,13 +69,3 @@ jobs:
             ghcr.io/${{ github.repository_owner }}/${{ steps.vars.outputs.BUILD_REPO }}:${{ steps.vars.outputs.BUILD_RELEASE }}
             ghcr.io/${{ github.repository_owner }}/${{ steps.vars.outputs.BUILD_REPO }}:${{ steps.vars.outputs.BUILD_RELEASE_MAJOR }}
             ghcr.io/${{ github.repository_owner }}/${{ steps.vars.outputs.BUILD_REPO }}:latest
-
-      - name: finish deployment
-        uses: bobheadxi/deployments@v1
-        if: always()
-        with:
-          step: finish
-          token: ${{ secrets.GITHUB_TOKEN }}
-          status: ${{ job.status }}
-          env: ${{ steps.deployment.outputs.env }}
-          deployment_id: ${{ steps.deployment.outputs.deployment_id }}
