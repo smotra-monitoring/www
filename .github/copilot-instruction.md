@@ -1,7 +1,7 @@
 # Smotra Marketing Website - Agent Instructions
 
 ## Project Purpose
-This is a **stub frontend repository** for a one-page marketing website describing the Smotra monitoring project. The actual Smotra implementation exists in separate repositories (Rust agent, Go server). This repo will contain only the static marketing website.
+This is the **www repository** for a one-page marketing website describing the Smotra monitoring project. The actual Smotra implementation exists in separate repositories (Rust agent, Go server). This repo will contain only the static marketing website.
 
 ## Architecture Overview
 - **Single-page marketing site**: No application logic, pure informational content
@@ -44,7 +44,7 @@ This is a **stub frontend repository** for a one-page marketing website describi
 
 ## File Structure (When Implemented)
 ```
-stub-frontend/
+www/
 ├── .gitignore          # Git ignore patterns
 ├── .dockerignore       # Docker ignore patterns
 ├── README.md           # Setup and deployment instructions
@@ -99,8 +99,8 @@ cd public && python -m http.server 8000
 # Or: npx serve public
 
 # Test with Docker (production-like)
-docker build -f deploy/Dockerfile -t smotra-frontend .
-docker run -p 8080:80 smotra-frontend
+docker build -f deploy/Dockerfile -t www .
+docker run -p 8080:80 www
 
 # Then open http://localhost:8080
 ```
@@ -144,13 +144,13 @@ CMD ["nginx", "-g", "daemon off;"]
 **Build and run**:
 ```bash
 # Build image
-docker build -f deploy/Dockerfile -t smotra-frontend .
+docker build -f deploy/Dockerfile -t www .
 
 # Run container
-docker run -d -p 80:80 smotra-frontend
+docker run -d -p 80:80 www
 
 # Or with custom port
-docker run -d -p 8080:80 smotra-frontend
+docker run -d -p 8080:80 www
 ```
 
 ## What NOT to Do

@@ -5,7 +5,7 @@ This is the marketing website for the [Smotra monitoring project](https://github
 ## Project Structure
 
 ```
-stub-frontend/
+www/
 ├── .gitignore          # Git ignore patterns
 ├── .dockerignore       # Docker ignore patterns
 ├── README.md           # This file
@@ -73,17 +73,17 @@ tsc src/main.ts --outDir public/dist --target ES2020 --watch
 ### Build the Docker Image
 
 ```bash
-docker build -f deployments/Dockerfile -t smotra-frontend .
+docker build -f deployments/Dockerfile -t www .
 ```
 
 ### Run the Container
 
 ```bash
 # Run on port 80
-docker run -d -p 80:80 smotra-frontend
+docker run -d -p 80:80 www
 
 # Or on a custom port (e.g., 8080)
-docker run -d -p 8080:80 smotra-frontend
+docker run -d -p 8080:80 www
 
 # Then open http://localhost or http://localhost:8080
 ```
