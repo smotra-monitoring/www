@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smotra.net/sitemap.xml
+Sitemap: https://www.smotra.net/sitemap.xml
