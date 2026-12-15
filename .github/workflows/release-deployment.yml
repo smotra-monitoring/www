@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: release
-      # url: https://smotra.example.com   # optional; shown on the deployment
+      # url: https://www.smotra.net   # optional; shown on the deployment
     env:
       BUILD_REPO: ${{ github.event.repository.name }}
     steps:
